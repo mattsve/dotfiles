@@ -1,0 +1,32 @@
+#!/bin/sh
+# Runs gh through the 1Password shell plugin, so every caller (shells, scripts,
+# AI agents) gets the token from 1Password without relying on a shell alias.
+# Installed first in PATH via ~/.local/bin/gh.
+
+if [ -n "${GH_OP_WRAPPER:-}" ]; then
+    echo "gh wrapper: called itself, the real gh was not found in PATH" >&2
+    exit 1
+fi
+export GH_OP_WRAPPER=1
+
+# Drop this script's directory from PATH so op finds the real gh, not this wrapper.
+self_dir=$(dirname "$0")
+new_path=
+set -f
+old_ifs=$IFS
+IFS=:
+for p in $PATH; do
+    [ "$p" = "$self_dir" ] || new_path="${new_path:+$new_path:}$p"
+done
+IFS=$old_ifs
+set +f
+PATH=$new_path
+export PATH
+
+# Already inside 'op plugin run' (e.g. via the gh alias from 'op plugin init'),
+# or a token was given explicitly: run the real gh directly instead of op again.
+if [ -n "${GH_TOKEN:-}" ] || [ -n "${GITHUB_TOKEN:-}" ]; then
+    exec gh "$@"
+fi
+
+exec op plugin run -- gh "$@"
