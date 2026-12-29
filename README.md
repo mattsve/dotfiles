@@ -27,6 +27,6 @@ macOS setup automation. Installs tools, configures apps, and symlinks config fil
 
 ```
 darwin/         # Entry point — install.sh + Brewfile
-.config/        # Config files symlinked to ~/.config/ (borders, gh, opencode, wezterm)
+.config/        # Config files symlinked to ~/.config/ (borders, gh, opencode-private, wezterm)
 applications/   # Per-app setup scripts (git, zsh, vscode, oh-my-posh, podman, ...)
 ```

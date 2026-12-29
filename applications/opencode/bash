@@ -1,0 +1,7 @@
+#!/bin/sh
+# Shell that OpenCode runs commands in (SHELL in opencode-private-server). Must be
+# named bash: OpenCode picks the arguments from the file name.
+# The XDG variables only tell OpenCode where to store its own files (see
+# opencode-private-server), so commands should not inherit them.
+unset XDG_DATA_HOME XDG_STATE_HOME
+exec /opt/homebrew/opt/bash/bin/bash "$@"

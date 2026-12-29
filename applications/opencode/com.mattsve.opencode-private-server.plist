@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.mattsve.opencode-private-server</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__HOME__/.dotfiles/applications/opencode/opencode-private-server</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>__HOME__/.local/bin:__HOME__/.dotnet/tools:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>SSH_AUTH_SOCK</key>
+        <string>__HOME__/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock</string>
+        <key>OPENCODE_EXPERIMENTAL_PLAN_MODE</key>
+        <string>1</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>__HOME__/Library/Logs/opencode-private-server.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>__HOME__/Library/Logs/opencode-private-server.log</string>
+</dict>
+</plist>

@@ -1,0 +1,8 @@
+#!/bin/sh
+# OpenCode client for the private profile. Connects to the sandboxed server
+# that launchd runs (see opencode-private-server).
+OPENCODE_CONFIG_DIR="$HOME/.config/opencode-private"
+OPENCODE_PASSWORD="$(cat "$HOME/.config/opencode-private-server/password")" || exit 1
+export OPENCODE_CONFIG_DIR OPENCODE_PASSWORD
+
+exec /opt/homebrew/bin/opencode --server http://127.0.0.1:4097 "$@"

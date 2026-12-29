@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.mattsve.opencode-private-restart</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/sh</string>
+        <string>-c</string>
+        <string>sleep 5; /bin/launchctl kickstart -k gui/$(id -u)/com.mattsve.opencode-private-server</string>
+    </array>
+
+    <key>WatchPaths</key>
+    <array>
+        <string>/opt/homebrew/Cellar/opencode-v2</string>
+        <string>/opt/homebrew/bin/opencode</string>
+    </array>
+
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <key>StandardOutPath</key>
+    <string>__HOME__/Library/Logs/opencode-private-restart.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>__HOME__/Library/Logs/opencode-private-restart.log</string>
+</dict>
+</plist>

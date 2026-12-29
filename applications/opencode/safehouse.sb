@@ -1,0 +1,49 @@
+;; Safehouse add-on for the private OpenCode profile (see opencode-private-server).
+;; Appended after safehouse's own rules. The last matching rule wins, so the
+;; denies at the end override every grant above them.
+;; ~/Source is granted by --workdir, the SSH agent and 1Password by --enable.
+
+(allow file-read*
+    (home-literal "/.config")
+    (home-literal "/.config/opencode-private")
+    (home-literal "/.local")
+    (home-literal "/.local/share")
+    (home-literal "/.local/state")
+    (home-subpath "/.local/bin")
+    ;; Public keys only: git uses them to pick a key in the 1Password SSH agent
+    (regex (string-append "^" HOME_DIR "/\\.ssh/[^/]*\\.pub$")))
+
+(allow file-read* file-write*
+    (home-subpath "/.dotfiles")
+    (home-subpath "/.local/share/opencode-private")
+    (home-subpath "/.local/state/opencode-private")
+    (home-subpath "/.dotnet")
+    (home-subpath "/.nuget")
+    (home-subpath "/.local/share/NuGet")
+    (home-subpath "/.templateengine"))
+
+;; Unix sockets in the temp directories: OpenCode's terminals and build tools
+(allow network-bind
+    (local unix-socket (subpath "/private/tmp"))
+    (local unix-socket (subpath "/private/var/folders")))
+(allow network-outbound
+    (remote unix-socket (subpath "/private/tmp"))
+    (remote unix-socket (subpath "/private/var/folders")))
+
+;; ===========================================================================
+;; DENIES -- keep last
+;; ===========================================================================
+
+;; Sandbox and launchd setup is read-only, so the agent can't change its own
+;; sandbox. The parent directories are listed so they can't be renamed or
+;; replaced; that does not affect writing to other files in them.
+(deny file-write*
+    (home-literal "/.dotfiles")
+    (home-literal "/.dotfiles/applications")
+    (home-subpath "/.dotfiles/applications/opencode"))
+
+;; OpenCode's default data and state, which safehouse grants to every opencode
+;; process. This profile has its own.
+(deny file-read* file-write*
+    (home-subpath "/.local/share/opencode")
+    (home-subpath "/.local/state/opencode"))
