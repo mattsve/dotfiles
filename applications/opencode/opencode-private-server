@@ -17,7 +17,7 @@ export OPENCODE_SERVER_PASSWORD OPENCODE_CONFIG_DIR OPENCODE_DB SHELL XDG_DATA_H
 
 exec /opt/homebrew/bin/safehouse \
     --workdir="$HOME/Source" \
-    --enable=ssh,1password \
+    --enable=ssh,1password,keychain \
     --append-profile="$HOME/.dotfiles/applications/opencode/safehouse.sb" \
     --env-pass=OPENCODE_SERVER_PASSWORD,OPENCODE_CONFIG_DIR,OPENCODE_DB,XDG_DATA_HOME,XDG_STATE_HOME,XDG_CACHE_HOME,OPENCODE_EXPERIMENTAL_PLAN_MODE \
     -- /opt/homebrew/bin/opencode serve --hostname 127.0.0.1 --port 4097

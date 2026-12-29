@@ -1,7 +1,7 @@
 ;; Safehouse add-on for the private OpenCode profile (see opencode-private-server).
 ;; Appended after safehouse's own rules. The last matching rule wins, so the
 ;; denies at the end override every grant above them.
-;; ~/Source is granted by --workdir, the SSH agent and 1Password by --enable.
+;; ~/Source is granted by --workdir, the SSH agent, 1Password and keychain by --enable.
 
 (allow file-read*
     (home-literal "/.config")
@@ -22,6 +22,14 @@
     (home-subpath "/.nuget")
     (home-subpath "/.local/share/NuGet")
     (home-subpath "/.templateengine"))
+
+;; Claude Code and Mistral Vibe, which OpenCode runs as providers. They use their
+;; normal settings, and their logins in the keychain.
+(allow file-read* file-write*
+    (home-subpath "/.claude")
+    (home-prefix "/.claude.json")
+    (home-literal "/.claude.lock")
+    (home-subpath "/.vibe"))
 
 ;; Unix sockets in the temp directories: OpenCode's terminals and build tools
 (allow network-bind

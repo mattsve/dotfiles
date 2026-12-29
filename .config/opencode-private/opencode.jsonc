@@ -93,5 +93,8 @@
     { "action": "tool.use", "resource": "shell:open *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:osascript *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:launchctl *", "effect": "deny" }
+  ],
+  "plugins": [
+    "opencode-vibe-agent@0.5.5"
   ]
 }
