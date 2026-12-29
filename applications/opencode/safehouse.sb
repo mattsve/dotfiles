@@ -17,6 +17,7 @@
     (home-subpath "/.dotfiles")
     (home-subpath "/.local/share/opencode-private")
     (home-subpath "/.local/state/opencode-private")
+    (home-subpath "/.cache/opencode-private")
     (home-subpath "/.dotnet")
     (home-subpath "/.nuget")
     (home-subpath "/.local/share/NuGet")
@@ -34,22 +35,27 @@
 ;; DENIES -- keep last
 ;; ===========================================================================
 
-;; Sandbox, launchd setup and OpenCode's permissions (opencode.jsonc) are
-;; read-only, so the agent can't change its own limits. The parent directories are listed so they can't be renamed or
-;; replaced; that does not affect writing to other files in them.
+;; Read-only, so the agent can't change its own limits: sandbox and launchd setup,
+;; OpenCode's permissions (opencode.jsonc), and the client's config and plugins,
+;; which run outside the sandbox. The parent directories are listed so they can't
+;; be renamed or replaced; that does not affect writing to other files in them.
 (deny file-write*
     (home-literal "/.dotfiles")
     (home-literal "/.dotfiles/applications")
     (home-subpath "/.dotfiles/applications/opencode")
     (home-literal "/.dotfiles/.config")
     (home-literal "/.dotfiles/.config/opencode-private")
+    (home-literal "/.dotfiles/.config/opencode-private/cli.json")
+    (home-subpath "/.dotfiles/.config/opencode-private/plugin")
+    (home-subpath "/.dotfiles/.config/opencode-private/plugins")
     (home-literal "/.dotfiles/.config/opencode-private/config.json")
     (home-literal "/.dotfiles/.config/opencode-private/opencode.json")
     (home-literal "/.dotfiles/.config/opencode-private/opencode.jsonc"))
 
-;; OpenCode's default config, data and state, which safehouse grants to every opencode
+;; OpenCode's default config, data, state and cache, which safehouse grants to every opencode
 ;; process. This profile has its own.
 (deny file-read* file-write*
     (home-subpath "/.config/opencode")
     (home-subpath "/.local/share/opencode")
-    (home-subpath "/.local/state/opencode"))
+    (home-subpath "/.local/state/opencode")
+    (home-subpath "/.cache/opencode"))

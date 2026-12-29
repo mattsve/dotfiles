@@ -1,6 +1,13 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "lsp": true,
+  "websearch": {
+    "provider": "claude-agent"
+  },
+  "compaction": {
+    "auto": false,
+    "buffer": 0
+  },
   "permissions": [
     { "action": "external_directory", "resource": "~/Source/**", "effect": "allow" },
     { "action": "external_directory", "resource": "~/.dotfiles/**", "effect": "allow" },

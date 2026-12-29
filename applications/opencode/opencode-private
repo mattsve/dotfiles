@@ -7,6 +7,15 @@ OPENCODE_PASSWORD="$(cat "$HOME/.config/opencode-private-server/password")" || e
 # The client's own log and prompt history
 XDG_DATA_HOME="$HOME/.local/share/opencode-private"
 XDG_STATE_HOME="$HOME/.local/state/opencode-private"
-export OPENCODE_CONFIG_DIR OPENCODE_PASSWORD XDG_DATA_HOME XDG_STATE_HOME
+# The client runs outside the sandbox and loads plugins from its cache, so it
+# must not share the cache that the server can write to
+XDG_CACHE_HOME="$HOME/.cache/opencode-private-client"
+export OPENCODE_CONFIG_DIR OPENCODE_PASSWORD XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME
+
+# These only edit the profile's config, and don't accept --server
+case "$1 $2" in
+    "plugin add" | "plugin remove" | "mcp add" | "debug paths")
+        exec /opt/homebrew/bin/opencode "$@" ;;
+esac
 
 exec /opt/homebrew/bin/opencode --server http://127.0.0.1:4097 "$@"

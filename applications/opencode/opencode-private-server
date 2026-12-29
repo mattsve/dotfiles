@@ -7,16 +7,17 @@ OPENCODE_SERVER_PASSWORD="$(cat "$HOME/.config/opencode-private-server/password"
 OPENCODE_CONFIG_DIR="$HOME/.config/opencode-private"
 OPENCODE_DB="$HOME/.local/share/opencode-private/opencode.db"
 
-# Own place for snapshots, command output, logs and state. OpenCode only reads
+# Own place for snapshots, command output, logs, state and cache. OpenCode only reads
 # this from the XDG variables; the bash wrapper keeps them away from commands.
 XDG_DATA_HOME="$HOME/.local/share/opencode-private"
 XDG_STATE_HOME="$HOME/.local/state/opencode-private"
+XDG_CACHE_HOME="$HOME/.cache/opencode-private"
 SHELL="$HOME/.dotfiles/applications/opencode/bash"
-export OPENCODE_SERVER_PASSWORD OPENCODE_CONFIG_DIR OPENCODE_DB SHELL XDG_DATA_HOME XDG_STATE_HOME
+export OPENCODE_SERVER_PASSWORD OPENCODE_CONFIG_DIR OPENCODE_DB SHELL XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME
 
 exec /opt/homebrew/bin/safehouse \
     --workdir="$HOME/Source" \
     --enable=ssh,1password \
     --append-profile="$HOME/.dotfiles/applications/opencode/safehouse.sb" \
-    --env-pass=OPENCODE_SERVER_PASSWORD,OPENCODE_CONFIG_DIR,OPENCODE_DB,XDG_DATA_HOME,XDG_STATE_HOME,OPENCODE_EXPERIMENTAL_PLAN_MODE \
+    --env-pass=OPENCODE_SERVER_PASSWORD,OPENCODE_CONFIG_DIR,OPENCODE_DB,XDG_DATA_HOME,XDG_STATE_HOME,XDG_CACHE_HOME,OPENCODE_EXPERIMENTAL_PLAN_MODE \
     -- /opt/homebrew/bin/opencode serve --hostname 127.0.0.1 --port 4097

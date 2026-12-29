@@ -37,3 +37,10 @@ for label in com.mattsve.opencode-private-server com.mattsve.opencode-private-re
     fi
     launchctl bootstrap "gui/$(id -u)" "$plist"
 done
+
+# The server installs its plugins itself, but the client has its own cache and
+# skips plugins missing from it. Finds plugins with a pinned version.
+{ grep -oE '"[^" ]+@[0-9][^" ]*"' "${SCRIPT_DIR}/../../.config/opencode-private/opencode.jsonc" || true; } | tr -d '"' |
+while read -r plugin; do
+    "${HOME}/.local/bin/opencode-private" plugin add "$plugin" < /dev/null
+done
