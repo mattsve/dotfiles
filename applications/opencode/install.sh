@@ -7,11 +7,19 @@ source "${SCRIPT_DIR}/../lib.sh"
 
 append_if_missing "${HOME}/.zshenv" 'export OPENCODE_EXPERIMENTAL_PLAN_MODE=1'
 
-# Private profile: a client command and a sandboxed server run by launchd
+# Profile chooser, and the private profile: a client command and a sandboxed server run by launchd
 mkdir -p "${HOME}/.local/bin" "${HOME}/.local/share/opencode-private" "${HOME}/.local/state/opencode-private" "${HOME}/.config/opencode-private-server" "${HOME}/Library/LaunchAgents"
 chmod 700 "${HOME}/.local/share/opencode-private" "${HOME}/.local/state/opencode-private"
-if [[ ! -e "${HOME}/.local/bin/opencode-private" && ! -L "${HOME}/.local/bin/opencode-private" ]]; then
-    ln -s "${SCRIPT_DIR}/opencode-private" "${HOME}/.local/bin/opencode-private"
+for command in opencode opencode-private; do
+    if [[ ! -e "${HOME}/.local/bin/${command}" && ! -L "${HOME}/.local/bin/${command}" ]]; then
+        ln -s "${SCRIPT_DIR}/${command}" "${HOME}/.local/bin/${command}"
+    fi
+done
+
+# Keep the desktop app from starting its own local server, which is not sandboxed
+if [[ ! -e "${HOME}/.config/opencode/service.json" ]]; then
+    mkdir -p "${HOME}/.config/opencode"
+    echo '{ "disabled": true }' > "${HOME}/.config/opencode/service.json"
 fi
 
 password_file="${HOME}/.config/opencode-private-server/password"

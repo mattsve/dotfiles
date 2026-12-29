@@ -3,6 +3,10 @@
 # that launchd runs (see opencode-private-server).
 OPENCODE_CONFIG_DIR="$HOME/.config/opencode-private"
 OPENCODE_PASSWORD="$(cat "$HOME/.config/opencode-private-server/password")" || exit 1
-export OPENCODE_CONFIG_DIR OPENCODE_PASSWORD
+
+# The client's own log and prompt history
+XDG_DATA_HOME="$HOME/.local/share/opencode-private"
+XDG_STATE_HOME="$HOME/.local/state/opencode-private"
+export OPENCODE_CONFIG_DIR OPENCODE_PASSWORD XDG_DATA_HOME XDG_STATE_HOME
 
 exec /opt/homebrew/bin/opencode --server http://127.0.0.1:4097 "$@"

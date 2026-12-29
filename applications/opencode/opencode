@@ -1,0 +1,11 @@
+#!/bin/sh
+# Shown instead of starting OpenCode without a profile, and so without a sandbox.
+# A profile is any opencode-<name> command in ~/.local/bin.
+{
+    echo "Choose an OpenCode profile:"
+    for profile in "$HOME"/.local/bin/opencode-*; do
+        case "$profile" in *-server) continue ;; esac
+        [ -x "$profile" ] && echo "  ${profile##*/}"
+    done
+} >&2
+exit 1
