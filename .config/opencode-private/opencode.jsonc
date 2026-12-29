@@ -4,7 +4,12 @@
   "permissions": [
     { "action": "external_directory", "resource": "~/Source/**", "effect": "allow" },
     { "action": "external_directory", "resource": "~/.dotfiles/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.config/opencode-private/**", "effect": "allow" },
     { "action": "edit", "resource": "~/.dotfiles/applications/opencode/**", "effect": "deny" },
+    { "action": "edit", "resource": "~/.dotfiles/.config/opencode-private/opencode.json*", "effect": "deny" },
+    { "action": "edit", "resource": "~/.config/opencode-private/opencode.json*", "effect": "deny" },
+    { "action": "edit", "resource": "~/.dotfiles/.config/opencode-private/config.json", "effect": "deny" },
+    { "action": "edit", "resource": "~/.config/opencode-private/config.json", "effect": "deny" },
     { "action": "external_directory", "resource": "~/.local/share/opencode-private/opencode/shell/**", "effect": "allow" },
     { "action": "external_directory", "resource": "/tmp/*", "effect": "allow" },
     { "action": "shell", "resource": "*", "effect": "ask" },

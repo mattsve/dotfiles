@@ -34,13 +34,18 @@
 ;; DENIES -- keep last
 ;; ===========================================================================
 
-;; Sandbox and launchd setup is read-only, so the agent can't change its own
-;; sandbox. The parent directories are listed so they can't be renamed or
+;; Sandbox, launchd setup and OpenCode's permissions (opencode.jsonc) are
+;; read-only, so the agent can't change its own limits. The parent directories are listed so they can't be renamed or
 ;; replaced; that does not affect writing to other files in them.
 (deny file-write*
     (home-literal "/.dotfiles")
     (home-literal "/.dotfiles/applications")
-    (home-subpath "/.dotfiles/applications/opencode"))
+    (home-subpath "/.dotfiles/applications/opencode")
+    (home-literal "/.dotfiles/.config")
+    (home-literal "/.dotfiles/.config/opencode-private")
+    (home-literal "/.dotfiles/.config/opencode-private/config.json")
+    (home-literal "/.dotfiles/.config/opencode-private/opencode.json")
+    (home-literal "/.dotfiles/.config/opencode-private/opencode.jsonc"))
 
 ;; OpenCode's default config, data and state, which safehouse grants to every opencode
 ;; process. This profile has its own.
