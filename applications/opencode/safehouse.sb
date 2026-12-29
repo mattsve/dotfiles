@@ -42,8 +42,9 @@
     (home-literal "/.dotfiles/applications")
     (home-subpath "/.dotfiles/applications/opencode"))
 
-;; OpenCode's default data and state, which safehouse grants to every opencode
+;; OpenCode's default config, data and state, which safehouse grants to every opencode
 ;; process. This profile has its own.
 (deny file-read* file-write*
+    (home-subpath "/.config/opencode")
     (home-subpath "/.local/share/opencode")
     (home-subpath "/.local/state/opencode"))
