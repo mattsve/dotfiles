@@ -43,22 +43,16 @@
 ;; DENIES -- keep last
 ;; ===========================================================================
 
-;; Read-only, so the agent can't change its own limits: sandbox and launchd setup,
-;; OpenCode's permissions (opencode.jsonc), and the client's config and plugins,
-;; which run outside the sandbox. The parent directories are listed so they can't
-;; be renamed or replaced; that does not affect writing to other files in them.
+;; Read-only, so the agent can't change its own sandbox: this profile, the scripts
+;; that start the server and client, and the launchd setup. The parent directories
+;; are listed so they can't be renamed or replaced; that does not affect writing to
+;; other files in them.
+;; The OpenCode config is writable on purpose, but the client also loads config and
+;; plugins from it, outside the sandbox, so check changes there.
 (deny file-write*
     (home-literal "/.dotfiles")
     (home-literal "/.dotfiles/applications")
-    (home-subpath "/.dotfiles/applications/opencode")
-    (home-literal "/.dotfiles/.config")
-    (home-literal "/.dotfiles/.config/opencode-private")
-    (home-literal "/.dotfiles/.config/opencode-private/cli.json")
-    (home-subpath "/.dotfiles/.config/opencode-private/plugin")
-    (home-subpath "/.dotfiles/.config/opencode-private/plugins")
-    (home-literal "/.dotfiles/.config/opencode-private/config.json")
-    (home-literal "/.dotfiles/.config/opencode-private/opencode.json")
-    (home-literal "/.dotfiles/.config/opencode-private/opencode.jsonc"))
+    (home-subpath "/.dotfiles/applications/opencode"))
 
 ;; OpenCode's default config, data, state and cache, which safehouse grants to every opencode
 ;; process. This profile has its own.
