@@ -31,6 +31,15 @@
     (home-literal "/.claude.lock")
     (home-subpath "/.vibe"))
 
+;; Company documents in OneDrive. Only metadata for the parent directories, so
+;; paths resolve but the rest of OneDrive can't be listed.
+(allow file-read-metadata
+    (home-literal "/Library")
+    (home-literal "/Library/CloudStorage")
+    (home-literal "/Library/CloudStorage/OneDrive-ABStraktion"))
+(allow file-read* file-write*
+    (home-subpath "/Library/CloudStorage/OneDrive-ABStraktion/Företag"))
+
 ;; Unix sockets in the temp directories: OpenCode's terminals and build tools
 (allow network-bind
     (local unix-socket (subpath "/private/tmp"))
